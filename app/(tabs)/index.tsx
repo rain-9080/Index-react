@@ -1,98 +1,94 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import React from 'react';
+import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
-
-export default function HomeScreen() {
+export default function App() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <ScrollView contentContainerStyle={styles.containerPrincipal}>
+      
+      {/* Cabeçalho */}
+      <View style={styles.cabecalho}>
+        <Text style={styles.tituloEtec}>ETEC ITANHAÉM</Text>
+        <View style={styles.logoCpsContainer}>
+          <Image 
+            source={require('../../assets/images/logo.png')} 
+            style={styles.logoCpsImage} 
+          />
+        </View>
+      </View>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+      {/* Box centralizado com o curso (o retângulo do seu desenho) */}
+      <View style={styles.boxCurso}>
+        <Text style={styles.textoCursoPequeno}>Informática</Text>
+        <Text style={styles.textoCursoPequeno}>P/</Text>
+        <Text style={styles.textoCursoGrande}>INTERNET</Text>
+      </View>
+
+      {/* Espaço para a Imagem inferior */}
+      <View style={styles.espacoImagem}>
+        <Image 
+          source={require('../../assets/images/logo.png')} 
+          style={styles.imagemDestaque}
+        />
+      </View>
+
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
+  containerPrincipal: {
+    flexGrow: 1,
+    backgroundColor: '#fff',
     alignItems: 'center',
-    gap: 8,
+    justifyContent: 'center',
+    padding: 20,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  cabecalho: {
+    alignItems: 'center',
+    marginBottom: 30,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  tituloEtec: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#333',
+    marginBottom: 10,
+  },
+  logoCpsContainer: {
+    marginBottom: 10,
+  },
+  logoCpsImage: {
+    width: 100,
+    height: 50,
+    resizeMode: 'contain',
+  },
+  boxCurso: {
+    borderWidth: 2,
+    borderColor: '#000',
+    paddingVertical: 20,
+    paddingHorizontal: 40,
+    alignItems: 'center',
+    width: '100%',
+    marginBottom: 40,
+  },
+  textoCursoPequeno: {
+    fontSize: 18,
+    color: '#000',
+  },
+  textoCursoGrande: {
+    fontSize: 32,
+    fontWeight: 'bold',
+    letterSpacing: 2,
+    color: '#000',
+  },
+  espacoImagem: {
+    marginTop: 20,
+  },
+  imagemDestaque: {
+    width: 280,
+    height: 200,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#ccc',
+    resizeMode: 'cover',
   },
 });
